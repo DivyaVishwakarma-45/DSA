@@ -3,11 +3,17 @@
  * @return { increment: Function, decrement: Function, reset: Function }
  */
 var createCounter = function(init) {
-    const a  = init
-    return{increment:()=>++init,
-            reset:()=> init=a,
-            decrement:()=>--init
-            }
+    let a  = init
+    function increment(){
+        return ++a; 
+    }
+    function decrement(){
+        return --a;
+    }
+    function reset(){
+        return (a = init)
+    }
+    return{increment,reset,decrement}
 };
 
 /**
